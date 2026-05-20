@@ -1,0 +1,122 @@
+---
+import '../../styles/scene-one.css'
+import SceneAtmosphere from './SceneAtmosphere.astro'
+import SceneCanvas from './SceneCanvas.astro'
+import SceneFrame from './SceneFrame.astro'
+
+const sceneLayers = [
+  {
+    key: 'forest',
+    depth: '0',
+    groupClass: 'scene-layer-group--forest',
+    assetClass: 'scene-layer-asset--forest',
+    animClass: 'animate-scene-forest',
+    src: '/assets/layers/image-1/1.png',
+    alt: 'Forest background',
+  },
+  {
+    key: 'vine',
+    depth: '1',
+    groupClass: 'scene-layer-group--vine',
+    assetClass: 'scene-layer-asset--vine',
+    animClass: 'animate-scene-vine',
+    src: '/assets/layers/image-1/5.png',
+    alt: 'Top floral vine',
+  },
+  {
+    key: 'leaves',
+    depth: '2',
+    groupClass: 'scene-layer-group--leaves',
+    assetClass: 'scene-layer-asset--leaves',
+    animClass: 'animate-scene-leaves',
+    src: '/assets/layers/image-1/3.png',
+    alt: 'Lower decorative leaves',
+  },
+  {
+    key: 'totoro',
+    depth: '3',
+    groupClass: 'scene-layer-group--totoro',
+    assetClass: 'scene-layer-asset--totoro',
+    animClass: 'animate-scene-totoro',
+    src: '/assets/layers/image-1/7.png',
+    alt: 'Totoro',
+  },
+  {
+    key: 'girl',
+    depth: '4',
+    groupClass: 'scene-layer-group--girl',
+    assetClass: 'scene-layer-asset--girl',
+    animClass: 'animate-scene-girl',
+    src: '/assets/layers/image-1/8.png',
+    alt: 'Girl',
+  },
+  {
+    key: 'accents',
+    depth: '5',
+    groupClass: 'scene-layer-group--accents',
+    assetClass: 'scene-layer-asset--accents',
+    animClass: 'animate-scene-accents',
+    src: '/assets/layers/image-1/9.png',
+    alt: 'Accent sprites',
+  },
+  {
+    key: 'title',
+    depth: '6',
+    groupClass: 'scene-layer-group--title',
+    assetClass: 'scene-layer-asset--title',
+    animClass: 'animate-scene-title',
+    src: '/assets/layers/image-1/4.png',
+    alt: 'Génesis',
+  },
+  {
+    key: 'subtitle',
+    depth: '7',
+    groupClass: 'scene-layer-group--subtitle',
+    assetClass: 'scene-layer-asset--subtitle',
+    animClass: 'animate-scene-subtitle',
+    src: '/assets/layers/image-1/6.png',
+    alt: 'cumple 3 años',
+  },
+  {
+    key: 'frame',
+    depth: '8',
+    groupClass: 'scene-layer-group--frame',
+    assetClass: 'scene-layer-asset--frame',
+    animClass: '',
+    src: '/assets/layers/image-1/2.png',
+    alt: 'Golden frame',
+  },
+]
+---
+
+<section aria-label="Invitation page 1" class="ds-scene-shell scene-shell">
+  <SceneFrame>
+    <SceneCanvas
+      as="figure"
+      class="scene-stage scene-stage--storybook"
+      aspectWidth={783}
+      aspectHeight={1280}
+    >
+      <SceneAtmosphere class="scene-atmosphere" />
+
+      <div class="scene-layer-stack" aria-hidden="true">
+        {sceneLayers.map((layer) => (
+          <div
+            class={`scene-layer-group ${layer.groupClass} ${layer.animClass}`}
+            data-layer={layer.key}
+            data-depth={layer.depth}
+          >
+            <img
+              class={`scene-layer-asset ${layer.assetClass}`}
+              src={layer.src}
+              alt={layer.alt}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+
+    </SceneCanvas>
+  </SceneFrame>
+</section>

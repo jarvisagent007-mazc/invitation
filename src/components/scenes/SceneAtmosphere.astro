@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string
+}
+
+const { class: className = '' } = Astro.props
+---
+
+<div class={`ds-scene-atmosphere ${className}`.trim()} aria-hidden="true">
+  <span class="ds-scene-atmosphere__halo ds-scene-atmosphere__halo--top"></span>
+  <span class="ds-scene-atmosphere__halo ds-scene-atmosphere__halo--orb"></span>
+  <span class="ds-scene-atmosphere__mist ds-scene-atmosphere__mist--top"></span>
+  <span class="ds-scene-atmosphere__mist ds-scene-atmosphere__mist--bottom"></span>
+  <span class="ds-scene-atmosphere__veil"></span>
+  <span class="ds-scene-atmosphere__grain"></span>
+</div>

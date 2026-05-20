@@ -1,0 +1,22 @@
+---
+interface Props {
+  class?: string
+  as?: 'div' | 'figure'
+  aspectWidth: number | string
+  aspectHeight: number | string
+}
+
+const {
+  class: className = '',
+  as = 'div',
+  aspectWidth,
+  aspectHeight,
+} = Astro.props
+
+const Tag = as
+const style = `--scene-aspect-width: ${aspectWidth}; --scene-aspect-height: ${aspectHeight};`
+---
+
+<Tag class={`ds-scene-canvas ${className}`.trim()} style={style}>
+  <slot />
+</Tag>

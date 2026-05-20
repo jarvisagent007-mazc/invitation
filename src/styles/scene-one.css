@@ -1,0 +1,257 @@
+.scene-shell {
+	--scene-layer-accent-opacity: 0.84;
+	--scene-title-glow: rgba(255, 225, 146, 0.22);
+	--scene-forest-tint: saturate(0.98) contrast(1.04) brightness(0.98);
+	--scene-character-shadow: rgba(13, 20, 14, 0.26);
+	--scene-atmo-strength: 1;
+}
+
+.scene-stage {
+	will-change: transform;
+	contain: layout paint;
+}
+
+.scene-stage--storybook {
+	background:
+		radial-gradient(
+			circle at 50% 14%,
+			rgba(255, 241, 200, calc(0.16 * var(--scene-atmo-strength))),
+			transparent 24%
+		),
+		radial-gradient(
+			circle at 50% 0%,
+			rgba(203, 239, 205, calc(0.16 * var(--scene-atmo-strength))),
+			transparent 28%
+		),
+		radial-gradient(circle at 50% 100%, rgba(7, 22, 16, 0.24), transparent 22%);
+}
+
+/* Scene-local atmosphere retint hook: declare only variables that differ from global defaults. */
+
+.scene-atmosphere {
+	z-index: 2;
+	opacity: var(--scene-atmo-strength);
+	mix-blend-mode: screen;
+}
+
+.scene-layer-stack,
+.scene-layer-group,
+.scene-layer-asset {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.scene-layer-group {
+	width: 100%;
+	height: 100%;
+	will-change: transform, opacity;
+}
+
+.scene-layer-asset {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	image-rendering: auto;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.scene-layer-group--forest {
+	z-index: 1;
+	filter: var(--scene-forest-tint);
+}
+
+.scene-layer-group--vine {
+	z-index: 3;
+}
+
+.scene-layer-group--leaves {
+	z-index: 4;
+}
+
+.scene-layer-group--totoro {
+	z-index: 5;
+	filter: drop-shadow(0 0.6rem 1.15rem var(--scene-character-shadow));
+}
+
+.scene-layer-group--girl {
+	z-index: 6;
+	filter: drop-shadow(0 0.45rem 1rem var(--scene-character-shadow));
+}
+
+.scene-layer-group--accents {
+	z-index: 7;
+	mix-blend-mode: screen;
+	opacity: var(--scene-layer-accent-opacity);
+	filter: drop-shadow(0 0 1rem rgba(251, 236, 159, 0.2));
+}
+
+.scene-layer-group--title {
+	z-index: 8;
+	filter: drop-shadow(0 0.45rem 1rem rgba(26, 13, 5, 0.24))
+		drop-shadow(0 0 1.2rem var(--scene-title-glow));
+}
+
+.scene-layer-group--subtitle {
+	z-index: 9;
+	filter: drop-shadow(0 0.25rem 0.8rem rgba(26, 13, 5, 0.18));
+}
+
+.scene-layer-group--frame {
+	z-index: 10;
+	filter: drop-shadow(0 1.4rem 2rem rgba(8, 11, 9, 0.3));
+}
+
+@media (min-width: 768px) {
+	.scene-shell {
+		--scene-layer-accent-opacity: 0.92;
+		--scene-atmo-strength: 1.08;
+	}
+
+	.scene-atmosphere {
+		transform: scale(1.02);
+		transform-origin: center top;
+	}
+}
+
+@media (min-width: 1024px) {
+	.scene-shell {
+		--scene-atmo-strength: 1.14;
+		--ds-scene-max-width: 36rem;
+	}
+
+	.scene-layer-group--title {
+		filter: drop-shadow(0 0.55rem 1.2rem rgba(26, 13, 5, 0.28))
+			drop-shadow(0 0 1.6rem rgba(255, 225, 146, 0.28));
+	}
+}
+
+@keyframes scene-forest-drift {
+	0%,
+	100% {
+		transform: translate(0, 0) scale(1);
+	}
+	50% {
+		transform: translate(-0.6%, -1.2%) scale(1.002);
+	}
+}
+
+@keyframes scene-vine-sway {
+	0%,
+	100% {
+		transform: rotate(0deg) translate(0, 0);
+	}
+	50% {
+		transform: rotate(0.6deg) translate(1%, 0.5%);
+	}
+}
+
+@keyframes scene-leaves-float {
+	0%,
+	100% {
+		transform: translate(0, 0);
+	}
+	50% {
+		transform: translate(-0.5%, 0.8%);
+	}
+}
+
+@keyframes scene-totoro-breathe {
+	0%,
+	100% {
+		transform: scaleX(1) scaleY(1) translateY(0);
+	}
+	50% {
+		transform: scaleX(1.015) scaleY(0.985) translateY(0.6%);
+	}
+}
+
+@keyframes scene-girl-sway {
+	0%,
+	100% {
+		transform: rotate(0deg) translateY(0);
+	}
+	50% {
+		transform: rotate(-0.3deg) translateY(0.3%);
+	}
+}
+
+@keyframes scene-accents-shimmer {
+	0%,
+	100% {
+		transform: translateY(0);
+		opacity: var(--scene-layer-accent-opacity);
+	}
+	50% {
+		transform: translateY(-1.4%);
+		opacity: calc(var(--scene-layer-accent-opacity) - 0.15);
+	}
+}
+
+@keyframes scene-title-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.4%);
+	}
+}
+
+@keyframes scene-subtitle-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(0.35%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-scene-forest,
+	.animate-scene-vine,
+	.animate-scene-leaves,
+	.animate-scene-totoro,
+	.animate-scene-girl,
+	.animate-scene-accents,
+	.animate-scene-title,
+	.animate-scene-subtitle {
+		animation: none;
+	}
+}
+
+.animate-scene-forest {
+	animation: scene-forest-drift 18s ease-in-out infinite alternate;
+}
+
+.animate-scene-vine {
+	animation: scene-vine-sway 14s ease-in-out infinite alternate;
+}
+
+.animate-scene-leaves {
+	animation: scene-leaves-float 12s ease-in-out infinite alternate;
+}
+
+.animate-scene-totoro {
+	animation: scene-totoro-breathe 4.8s ease-in-out infinite alternate;
+	transform-origin: 50% 72%;
+}
+
+.animate-scene-girl {
+	animation: scene-girl-sway 5.4s ease-in-out infinite alternate;
+	transform-origin: 50% 100%;
+}
+
+.animate-scene-accents {
+	animation: scene-accents-shimmer 10s ease-in-out infinite alternate;
+}
+
+.animate-scene-title {
+	animation: scene-title-float 8s ease-in-out infinite alternate;
+}
+
+.animate-scene-subtitle {
+	animation: scene-subtitle-float 9s ease-in-out 1.2s infinite alternate;
+}

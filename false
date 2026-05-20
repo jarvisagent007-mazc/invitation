@@ -1,0 +1,42 @@
+I've completed a thorough review of both `SceneOne.astro` and `scene-one.css`. Here are my findings:
+
+---
+
+## Review
+
+### Correct
+
+- **No central image stretching.** All `.scene-layer-asset` elements use `object-fit: contain` (scene-one.css line ~48). The canvas preserves aspect ratio via `--scene-aspect-width: 783` / `--scene-aspect-height: 1280` custom properties set in SceneCanvas.astro, consumed as `aspect-ratio: calc(...)` in global.css. No stretch risk.
+
+- **Side fillers are cohesive with the forest scene.** The wings layer three elements: a CSS gradient forest base (greens, dark tones matching `--ds-color-page` / `--ds-color-scene-*`), soft mist with matching palette gradients, and actual scene assets (`3.png` leaves, `9.png` accents) as `background-image`. The left wing mirrors via `scaleX(-1)`. All opacity/blur values are tasteful (0.82 opacity, 0.2px blur on leaves, 42px blur on mist). Visually tied to the scene.
+
+- **Mobile-first pattern is clean.** Base state: `.scene-desktop-ambience { display: none; }` and `--scene-side-ambience-opacity: 0`. All ambience styles gated behind `@media (min-width: 1024px)`. Progressive enhancement only — no mobile regressions.
+
+- **Viewport constraints intact.** Shell uses `min-height: 100dvh`, canvas uses `max-height: calc(100dvh - ...)`, frame constrains via `--ds-scene-max-width` (36rem at ≥1024px, 38rem at ≥1400px). The `overflow: clip` on the shell keeps everything contained.
+
+- **Accessibility.** Ambience container has `aria-hidden="true"` and `pointer-events: none`. Correct for decorative content.
+
+- **Reduced motion.** All four ambience animations (`scene-side-mist-left/right`, `scene-side-leaves-left/right`) are covered in the `prefers-reduced-motion: reduce` block alongside all scene layer animations.
+
+- **No CSS syntax issues.** All declarations, media queries, keyframes, and selectors are well-formed.
+
+### Note — potential stacking issue at ≥1400px
+
+At ≥1400px the `16vw` wing width breakpoint causes the wings to **overlap the scene frame by ~1rem at 1400px, growing to ~4rem at 1600px**. The math:
+
+- Scene half-width at ≥1400px: `38rem / 2 = 19rem = 304px`
+- Wing right edge (left wing): `calc(50% - 31rem) + max(16vw, 12rem)`
+- At 1400px: `(700 - 496) + 224 = 428px` vs scene left edge `700 - 304 = 396px` → **32px overlap**
+- At 1600px: `(800 - 496) + 256 = 560px` vs scene left edge `800 - 304 = 496px` → **64px overlap**
+
+Because `.scene-desktop-ambience` is `position: absolute` (positioned) while `.ds-scene-frame` is `position: static` (non-positioned), the ambience **paints on top** of the frame and scene layers. At ≥1400px, the wing leaf textures (`background-image` PNGs) and forest gradients render over the golden frame asset.
+
+**If intentional** (soft atmospheric bleed / vignette): no action needed, but confirm it reads well at 1400–1600px widths.
+
+**If unintentional**, two possible fixes:
+1. Narrow the wings at ≥1400px (e.g., cap width or adjust left/right offsets to respect the scene edge).
+2. Create a stacking context on the shell (`isolation: isolate` or `position: relative; z-index: 0`) and set `.scene-desktop-ambience { z-index: -1 }` to push it behind the scene.
+
+### No blockers
+
+Everything else is clean — no stretching, no missing assets, no viewport escape, no broken CSS, mobile-first preserved, and the ambience palette coheres with the forest scene.
