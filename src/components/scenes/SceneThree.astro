@@ -3,14 +3,89 @@ import '../../styles/scene-multi.css'
 import SceneAtmosphere from './SceneAtmosphere.astro'
 import SceneCanvas from './SceneCanvas.astro'
 import SceneFrame from './SceneFrame.astro'
-import SceneLayerStack from './SceneLayerStack.astro'
 ---
 
 <section aria-label="Invitation page 3" class="ds-scene-shell scene-shell scene-shell--multi scene-shell--scene-three">
   <SceneFrame>
     <SceneCanvas as="figure" class="scene-stage scene-stage--multi" aspectWidth={783} aspectHeight={1280}>
       <SceneAtmosphere class="scene-atmosphere" />
-      <SceneLayerStack imageNumber={3} layerCount={25} sceneKey="scene-three" />
+      <div class="scene-layer-stack scene-three-stack" aria-hidden="true">
+        <div class="scene-layer-group scene-three-layer scene-three-layer--bg animate-scene-three-bg" data-layer="scene-three-1" data-depth="1">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/1.png" alt="Main forest cave background plate" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--frame animate-scene-three-frame" data-layer="scene-three-2" data-depth="2">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/2.png" alt="Ornamental golden outer frame border" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--hero animate-scene-three-hero" data-layer="scene-three-3" data-depth="3">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/3.png" alt="Totoro with forest mailbox and leaf letter" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--accent-fly animate-scene-three-accent-fly" data-layer="scene-three-4" data-depth="4">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/4.png" alt="Flying Totoro carrying a child" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--panel animate-scene-three-panel" data-layer="scene-three-5" data-depth="5">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/5.png" alt="Parchment panel for event information" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--countdown-label animate-scene-three-panel" data-layer="scene-three-6" data-depth="6">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/6.png" alt="Countdown label text: FALTA" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--countdown-number animate-scene-three-countdown" data-layer="scene-three-7" data-depth="7">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/7.png" alt="Countdown number: 23" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--countdown-unit animate-scene-three-panel" data-layer="scene-three-8" data-depth="8">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/8.png" alt="Countdown unit: DIAS" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--separator animate-scene-three-panel" data-layer="scene-three-9" data-depth="9">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/9.png" alt="Countdown separator stroke" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--countdown-number animate-scene-three-countdown scene-three-countdown--hours" data-layer="scene-three-10" data-depth="10">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/10.png" alt="Countdown number: 14" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--countdown-unit animate-scene-three-panel" data-layer="scene-three-11" data-depth="11">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/11.png" alt="Countdown unit: HORAS" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--separator animate-scene-three-panel" data-layer="scene-three-12" data-depth="12">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/12.png" alt="Countdown separator stroke" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--countdown-number animate-scene-three-countdown scene-three-countdown--minutes" data-layer="scene-three-13" data-depth="13">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/13.png" alt="Countdown number: 6" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--countdown-unit animate-scene-three-panel" data-layer="scene-three-14" data-depth="14">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/14.png" alt="Countdown unit: MINUTOS" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--accent-walk animate-scene-three-accent-walk" data-layer="scene-three-15" data-depth="15">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/15.png" alt="Walking Totoro with umbrella" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--accent-blue animate-scene-three-accent-blue" data-layer="scene-three-16" data-depth="16">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/16.png" alt="Small blue Totoro holding an acorn" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--accent-spirit animate-scene-three-accent-spirit" data-layer="scene-three-17" data-depth="17">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/17.png" alt="Small white spirit with a leaf sprout" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--cta-base animate-scene-three-cta" data-layer="scene-three-18" data-depth="18">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/18.png" alt="Green call-to-action plaque" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--cta-text animate-scene-three-cta" data-layer="scene-three-19" data-depth="19">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/19.png" alt="Call-to-action text: AGENDAR" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--location-medallion animate-scene-three-location-medallion" data-layer="scene-three-20" data-depth="20">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/20.png" alt="Circular ornate location medallion" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--location-text animate-scene-three-location-medallion" data-layer="scene-three-21" data-depth="21">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/21.png" alt="Label text: DIRECCION" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--location-text animate-scene-three-location-medallion" data-layer="scene-three-22" data-depth="22">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/22.png" alt="Name text: DANIEL ARAUCO" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--location-text animate-scene-three-location-medallion" data-layer="scene-three-23" data-depth="23">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/23.png" alt="Address suffix text: #3445" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--location-tag animate-scene-three-location-tag" data-layer="scene-three-24" data-depth="24">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/24.png" alt="Small rounded green location tag" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-three-layer scene-three-layer--location-tag-text animate-scene-three-location-tag" data-layer="scene-three-25" data-depth="25">
+          <img class="scene-layer-asset" src="/assets/layers/image-3/25.png" alt="Location link text: VER UBICACION" loading="lazy" decoding="async" />
+        </div>
+      </div>
     </SceneCanvas>
   </SceneFrame>
 </section>

@@ -132,6 +132,88 @@
 .scene-shell--scene-three {
 	--ds-color-scene-top: #5a8158;
 	--ds-color-scene-bottom: #273c2a;
+	--scene-atmo-strength: 1.04;
+}
+
+.scene-three-layer--bg {
+	z-index: 1;
+	filter: saturate(0.96) contrast(1.03) brightness(0.95);
+}
+
+.scene-three-layer--frame {
+	z-index: 2;
+	filter: drop-shadow(0 0.9rem 1.3rem rgba(9, 15, 11, 0.34));
+	transform-origin: 50% 50%;
+}
+
+.scene-three-layer--panel {
+	z-index: 4;
+	filter: drop-shadow(0 0.7rem 1.05rem rgba(8, 14, 10, 0.28));
+	transform-origin: 50% 38%;
+}
+
+.scene-three-layer--countdown-label,
+.scene-three-layer--countdown-unit,
+.scene-three-layer--separator {
+	z-index: 5;
+	filter: drop-shadow(0 0.35rem 0.7rem rgba(8, 13, 10, 0.2));
+}
+
+.scene-three-layer--countdown-number {
+	z-index: 6;
+	filter: drop-shadow(0 0.55rem 1rem rgba(7, 12, 9, 0.34));
+	transform-origin: 50% 43%;
+}
+
+.scene-three-layer--hero {
+	z-index: 7;
+	filter: drop-shadow(0 1rem 1.5rem rgba(8, 13, 10, 0.44));
+	transform-origin: 66% 88%;
+}
+
+.scene-three-layer--accent-fly,
+.scene-three-layer--accent-walk,
+.scene-three-layer--accent-blue,
+.scene-three-layer--accent-spirit {
+	z-index: 8;
+	filter: drop-shadow(0 0.7rem 1.2rem rgba(8, 13, 10, 0.35));
+}
+
+.scene-three-layer--accent-fly {
+	transform-origin: 58% 26%;
+}
+
+.scene-three-layer--accent-walk {
+	transform-origin: 24% 84%;
+}
+
+.scene-three-layer--accent-blue {
+	transform-origin: 38% 78%;
+}
+
+.scene-three-layer--accent-spirit {
+	transform-origin: 46% 74%;
+}
+
+.scene-three-layer--cta-base,
+.scene-three-layer--cta-text {
+	z-index: 9;
+	filter: drop-shadow(0 0.9rem 1.4rem rgba(7, 12, 9, 0.4));
+	transform-origin: 50% 76%;
+}
+
+.scene-three-layer--location-medallion {
+	z-index: 10;
+	filter: drop-shadow(0 0.65rem 1.15rem rgba(7, 12, 9, 0.35));
+	transform-origin: 78% 88%;
+}
+
+.scene-three-layer--location-text,
+.scene-three-layer--location-tag,
+.scene-three-layer--location-tag-text {
+	z-index: 11;
+	filter: drop-shadow(0 0.45rem 0.8rem rgba(7, 12, 9, 0.28));
+	transform-origin: 78% 88%;
 }
 
 .scene-shell--scene-four {
@@ -195,6 +277,64 @@
 	--ds-color-scene-top: #557a5d;
 	--ds-color-scene-bottom: #1a3125;
 	--scene-atmo-strength: 1.06;
+}
+
+.scene-five-layer--base {
+	z-index: 1;
+	filter: saturate(0.97) contrast(1.02) brightness(0.98);
+}
+
+.scene-five-layer--ring {
+	z-index: 2;
+	filter: drop-shadow(0 0.55rem 0.95rem rgba(7, 13, 10, 0.3));
+	transform-origin: 82% 12%;
+}
+
+.scene-five-layer--floral {
+	z-index: 3;
+	filter: drop-shadow(0 0.45rem 0.82rem rgba(7, 13, 10, 0.24));
+}
+
+.scene-five-layer--floral-left-bottom {
+	transform-origin: 18% 88%;
+}
+
+.scene-five-layer--floral-left-top {
+	transform-origin: 18% 12%;
+}
+
+.scene-five-layer--floral-right-top {
+	transform-origin: 84% 14%;
+}
+
+.scene-five-layer--heading {
+	z-index: 4;
+	filter: drop-shadow(0 0.36rem 0.62rem rgba(6, 11, 9, 0.28));
+	transform-origin: 50% 24%;
+}
+
+.scene-five-layer--name {
+	z-index: 5;
+	filter: drop-shadow(0 0.3rem 0.55rem rgba(6, 11, 9, 0.24));
+	transform-origin: 50% 31%;
+}
+
+.scene-five-layer--content-frame {
+	z-index: 6;
+	filter: drop-shadow(0 0.65rem 1.1rem rgba(6, 11, 9, 0.3));
+	transform-origin: 50% 56%;
+}
+
+.scene-five-layer--label,
+.scene-five-layer--icon {
+	z-index: 7;
+	filter: drop-shadow(0 0.4rem 0.72rem rgba(6, 11, 9, 0.28));
+}
+
+.scene-five-layer--totoro {
+	z-index: 8;
+	filter: drop-shadow(0 0.95rem 1.5rem rgba(6, 10, 8, 0.42));
+	transform-origin: 70% 94%;
 }
 
 .scene-shell--scene-six {
@@ -441,6 +581,246 @@
 	}
 }
 
+@keyframes scene-three-bg-drift {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	50% {
+		transform: translate3d(-0.16%, -0.18%, 0) scale(1.004);
+	}
+}
+
+@keyframes scene-three-frame-rest {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.05%);
+	}
+}
+
+@keyframes scene-three-panel-drift {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.14%);
+	}
+}
+
+@keyframes scene-three-countdown-breathe {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-0.16%) scale(1.011);
+	}
+}
+
+@keyframes scene-three-hero-sway {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-0.2%) rotate(-0.22deg);
+	}
+}
+
+@keyframes scene-three-accent-fly {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-0.68%) rotate(-0.38deg);
+	}
+}
+
+@keyframes scene-three-accent-walk {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-0.44%) rotate(0.2deg);
+	}
+}
+
+@keyframes scene-three-accent-blue {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.56%);
+	}
+}
+
+@keyframes scene-three-accent-spirit {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.8%);
+	}
+}
+
+@keyframes scene-three-cta-pulse {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-0.16%) scale(1.01);
+	}
+}
+
+@keyframes scene-three-location-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.36%);
+	}
+}
+
+@keyframes scene-three-location-tag-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.48%);
+	}
+}
+
+@keyframes scene-five-base-rest {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.04%);
+	}
+}
+
+@keyframes scene-five-ornament-drift {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(0.2%, -0.28%, 0) rotate(0.22deg);
+	}
+}
+
+@keyframes scene-five-floral-left-bottom {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(-0.22%, 0.2%, 0) rotate(-0.22deg);
+	}
+}
+
+@keyframes scene-five-floral-left-top {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(-0.18%, -0.22%, 0) rotate(0.2deg);
+	}
+}
+
+@keyframes scene-five-floral-right-top {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+	}
+	50% {
+		transform: translate3d(0.18%, -0.2%, 0) rotate(-0.18deg);
+	}
+}
+
+@keyframes scene-five-title-fade-float {
+	0%,
+	100% {
+		opacity: 0.9;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 1;
+		transform: translateY(-0.26%);
+	}
+}
+
+@keyframes scene-five-name-fade-float {
+	0%,
+	100% {
+		opacity: 0.92;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 1;
+		transform: translateY(-0.2%);
+	}
+}
+
+@keyframes scene-five-icon-float {
+	0%,
+	100% {
+		opacity: 0.82;
+		transform: translateY(0) scale(1);
+	}
+	35% {
+		opacity: 1;
+	}
+	50% {
+		transform: translateY(-0.52%) scale(1.01);
+	}
+}
+
+@keyframes scene-five-label-float {
+	0%,
+	100% {
+		opacity: 0.86;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 1;
+		transform: translateY(-0.36%);
+	}
+}
+
+@keyframes scene-five-content-frame-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.16%);
+	}
+}
+
+@keyframes scene-five-totoro-breathe {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-0.34%) scale(1.006);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.animate-scene-layer-back,
 	.animate-scene-layer-mid,
@@ -463,7 +843,30 @@
 	.animate-scene-four-plaque,
 	.animate-scene-four-title,
 	.animate-scene-four-banner,
-	.animate-scene-four-playful {
+	.animate-scene-four-playful,
+	.animate-scene-three-bg,
+	.animate-scene-three-frame,
+	.animate-scene-three-panel,
+	.animate-scene-three-countdown,
+	.animate-scene-three-hero,
+	.animate-scene-three-accent-fly,
+	.animate-scene-three-accent-walk,
+	.animate-scene-three-accent-blue,
+	.animate-scene-three-accent-spirit,
+	.animate-scene-three-cta,
+	.animate-scene-three-location-medallion,
+	.animate-scene-three-location-tag,
+	.animate-scene-five-base,
+	.animate-scene-five-ring,
+	.animate-scene-five-floral-left-bottom,
+	.animate-scene-five-floral-left-top,
+	.animate-scene-five-floral-right-top,
+	.animate-scene-five-heading,
+	.animate-scene-five-name,
+	.animate-scene-five-icon,
+	.animate-scene-five-label,
+	.animate-scene-five-content-frame,
+	.animate-scene-five-totoro {
 		animation: none;
 	}
 }
@@ -557,6 +960,102 @@
 	animation: scene-four-playful-buoy 7.4s ease-in-out infinite alternate;
 }
 
+.animate-scene-three-bg {
+	animation: scene-three-bg-drift 34s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-frame {
+	animation: scene-three-frame-rest 20s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-panel {
+	animation: scene-three-panel-drift 24s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-countdown {
+	animation: scene-three-countdown-breathe 8.7s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-hero {
+	animation: scene-three-hero-sway 9.4s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-accent-fly {
+	animation: scene-three-accent-fly 7.1s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-accent-walk {
+	animation: scene-three-accent-walk 8.9s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-accent-blue {
+	animation: scene-three-accent-blue 6.6s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-accent-spirit {
+	animation: scene-three-accent-spirit 6.2s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-cta {
+	animation: scene-three-cta-pulse 7.5s ease-in-out infinite alternate;
+}
+
+.animate-scene-three-location-medallion {
+	animation: scene-three-location-float 10.3s ease-in-out infinite alternate;
+	animation-delay: 0.2s;
+}
+
+.animate-scene-three-location-tag {
+	animation: scene-three-location-tag-float 8.4s ease-in-out infinite alternate;
+	animation-delay: 0.6s;
+}
+
+.animate-scene-five-base {
+	animation: scene-five-base-rest 36s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-ring {
+	animation: scene-five-ornament-drift 28s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-floral-left-bottom {
+	animation: scene-five-floral-left-bottom 29s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-floral-left-top {
+	animation: scene-five-floral-left-top 31s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-floral-right-top {
+	animation: scene-five-floral-right-top 30s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-heading {
+	animation: scene-five-title-fade-float 11s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-name {
+	animation: scene-five-name-fade-float 10.2s ease-in-out infinite alternate;
+	animation-delay: 0.3s;
+}
+
+.animate-scene-five-icon {
+	animation: scene-five-icon-float 8.6s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-label {
+	animation: scene-five-label-float 9.4s ease-in-out infinite alternate;
+	animation-delay: 0.35s;
+}
+
+.animate-scene-five-content-frame {
+	animation: scene-five-content-frame-float 14s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-totoro {
+	animation: scene-five-totoro-breathe 8.2s ease-in-out infinite alternate;
+}
+
 .scene-two-detail--one {
 	animation-delay: 0s;
 }
@@ -571,4 +1070,40 @@
 
 .scene-two-detail--four {
 	animation-delay: 1.6s;
+}
+
+.scene-three-countdown--hours {
+	animation-delay: 0.55s;
+}
+
+.scene-three-countdown--minutes {
+	animation-delay: 1.05s;
+}
+
+.scene-five-icon--leaf {
+	animation-delay: 0s;
+}
+
+.scene-five-icon--paw {
+	animation-delay: 0.28s;
+}
+
+.scene-five-icon--feather {
+	animation-delay: 0.52s;
+}
+
+.scene-five-icon--shell {
+	animation-delay: 0.76s;
+}
+
+.scene-five-icon--number {
+	animation-delay: 1s;
+}
+
+.scene-five-icon--pot {
+	animation-delay: 1.24s;
+}
+
+.scene-five-icon--soot {
+	animation-delay: 1.48s;
 }
