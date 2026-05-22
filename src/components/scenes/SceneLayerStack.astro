@@ -1,0 +1,45 @@
+---
+interface Props {
+  imageNumber: number
+  layerCount: number
+  sceneKey: string
+}
+
+const { imageNumber, layerCount, sceneKey } = Astro.props
+
+const layers = Array.from({ length: layerCount }, (_, i) => i + 1)
+
+const frameLayer = Math.max(1, Math.floor(layerCount * 0.86))
+const overlayLayer = Math.max(1, Math.floor(layerCount * 0.72))
+const frontLayer = Math.max(1, Math.floor(layerCount * 0.5))
+const midLayer = Math.max(1, Math.floor(layerCount * 0.28))
+
+const getTier = (layer: number) => {
+  if (layer >= frameLayer) return 'frame'
+  if (layer >= overlayLayer) return 'overlay'
+  if (layer >= frontLayer) return 'front'
+  if (layer >= midLayer) return 'mid'
+  return 'back'
+}
+---
+
+<div class="scene-layer-stack" aria-hidden="true">
+  {layers.map((layer) => {
+    const tier = getTier(layer)
+    return (
+      <div
+        class={`scene-layer-group scene-layer-group--${tier} animate-scene-layer-${tier}`}
+        data-layer={`${sceneKey}-${layer}`}
+        data-depth={layer}
+      >
+        <img
+          class={`scene-layer-asset scene-layer-asset--${tier}`}
+          src={`/assets/layers/image-${imageNumber}/${layer}.png`}
+          alt={`Scene ${imageNumber} layer ${layer}`}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    )
+  })}
+</div>

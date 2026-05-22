@@ -1,0 +1,574 @@
+.scene-shell--multi {
+	--scene-layer-accent-opacity: 0.86;
+	--scene-atmo-strength: 1;
+}
+
+.scene-stage {
+	will-change: transform;
+	contain: layout paint;
+}
+
+.scene-stage--multi {
+	background:
+		radial-gradient(circle at 50% 10%, rgba(255, 245, 216, 0.16), transparent 22%),
+		radial-gradient(circle at 50% 0%, rgba(210, 242, 213, 0.12), transparent 30%),
+		radial-gradient(circle at 50% 100%, rgba(7, 22, 16, 0.22), transparent 24%);
+}
+
+.scene-atmosphere {
+	z-index: 2;
+	opacity: var(--scene-atmo-strength);
+	mix-blend-mode: screen;
+}
+
+.scene-layer-stack,
+.scene-layer-group,
+.scene-layer-asset {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.scene-layer-group {
+	width: 100%;
+	height: 100%;
+	will-change: transform, opacity;
+}
+
+.scene-layer-asset {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	image-rendering: auto;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+.scene-layer-group--back {
+	z-index: 1;
+	filter: saturate(0.98) contrast(1.02) brightness(0.98);
+}
+
+.scene-layer-group--mid {
+	z-index: 4;
+}
+
+.scene-layer-group--front {
+	z-index: 6;
+	filter: drop-shadow(0 0.5rem 1rem rgba(13, 20, 14, 0.2));
+}
+
+.scene-layer-group--overlay {
+	z-index: 8;
+	opacity: var(--scene-layer-accent-opacity);
+	mix-blend-mode: screen;
+}
+
+.scene-layer-group--frame {
+	z-index: 10;
+	filter: drop-shadow(0 1.2rem 1.8rem rgba(8, 11, 9, 0.28));
+}
+
+.scene-shell--scene-two {
+	--ds-color-scene-top: #3b714f;
+	--ds-color-scene-bottom: #192d21;
+	--scene-atmo-strength: 1.02;
+}
+
+.scene-two-layer--bg-plate {
+	z-index: 1;
+	filter: saturate(0.97) contrast(1.03) brightness(0.95);
+}
+
+.scene-two-layer--floral-frame {
+	z-index: 2;
+	filter: drop-shadow(0 0.75rem 1.15rem rgba(8, 14, 11, 0.44));
+	transform-origin: 50% 14%;
+}
+
+.scene-two-layer--headline {
+	z-index: 4;
+	filter: drop-shadow(0 0.6rem 1rem rgba(6, 13, 10, 0.4));
+}
+
+.scene-two-layer--magic-window {
+	z-index: 5;
+	filter: saturate(1.1) brightness(1.05);
+	mix-blend-mode: screen;
+	opacity: 0.9;
+}
+
+.scene-two-layer--totoro {
+	z-index: 6;
+	filter: drop-shadow(0 0.9rem 1.5rem rgba(7, 13, 10, 0.5));
+	transform-origin: 50% 100%;
+}
+
+
+.scene-two-layer--girl {
+	z-index: 7;
+	filter: drop-shadow(0 0.7rem 1.2rem rgba(7, 13, 10, 0.42));
+	transform-origin: 50% 60%;
+}
+
+.scene-two-layer--spirits {
+	z-index: 8;
+	opacity: 0.82;
+	filter: blur(0.2px);
+}
+
+.scene-two-layer--date-icon,
+.scene-two-layer--time-icon {
+	z-index: 9;
+	filter: drop-shadow(0 0.4rem 0.7rem rgba(7, 13, 10, 0.42));
+}
+
+.scene-two-layer--date-text,
+.scene-two-layer--time-text {
+	z-index: 10;
+	filter: drop-shadow(0 0.3rem 0.6rem rgba(7, 13, 10, 0.35));
+}
+
+.scene-shell--scene-three {
+	--ds-color-scene-top: #5a8158;
+	--ds-color-scene-bottom: #273c2a;
+}
+
+.scene-shell--scene-four {
+	--ds-color-scene-top: #62836a;
+	--ds-color-scene-bottom: #20362b;
+	--scene-layer-accent-opacity: 0.9;
+}
+
+.scene-four-layer--parchment {
+	z-index: 1;
+	filter: saturate(0.97) contrast(1.02) brightness(0.98);
+}
+
+.scene-four-layer--upper-forest {
+	z-index: 2;
+	opacity: 0.94;
+	mix-blend-mode: screen;
+}
+
+.scene-four-layer--lower-forest {
+	z-index: 3;
+	filter: saturate(1.04) brightness(1.01);
+}
+
+.scene-four-layer--quote {
+	z-index: 4;
+	filter: drop-shadow(0 0.4rem 0.7rem rgba(10, 17, 13, 0.32));
+}
+
+.scene-four-layer--floral {
+	z-index: 5;
+	filter: drop-shadow(0 0.35rem 0.6rem rgba(8, 14, 10, 0.26));
+	transform-origin: 50% 40%;
+}
+
+.scene-four-layer--plaque {
+	z-index: 6;
+	filter: drop-shadow(0 0.55rem 0.95rem rgba(8, 14, 10, 0.35));
+	transform-origin: 50% 55%;
+}
+
+.scene-four-layer--title {
+	z-index: 7;
+	filter: drop-shadow(0 0.3rem 0.65rem rgba(8, 14, 10, 0.32));
+	transform-origin: 50% 55%;
+}
+
+.scene-four-layer--banner {
+	z-index: 8;
+	filter: drop-shadow(0 0.7rem 1.2rem rgba(6, 12, 9, 0.36));
+	transform-origin: 50% 85%;
+}
+
+.scene-four-layer--playful {
+	z-index: 9;
+	filter: drop-shadow(0 0.95rem 1.4rem rgba(6, 12, 9, 0.42));
+	transform-origin: 50% 90%;
+}
+
+.scene-shell--scene-five {
+	--ds-color-scene-top: #557a5d;
+	--ds-color-scene-bottom: #1a3125;
+	--scene-atmo-strength: 1.06;
+}
+
+.scene-shell--scene-six {
+	--ds-color-scene-top: #4f785f;
+	--ds-color-scene-bottom: #1b3428;
+	--scene-layer-accent-opacity: 0.92;
+}
+
+@media (min-width: 768px) {
+	.scene-shell--multi {
+		--scene-layer-accent-opacity: 0.92;
+		--scene-atmo-strength: 1.08;
+	}
+
+	.scene-atmosphere {
+		transform: scale(1.02);
+		transform-origin: center top;
+	}
+}
+
+@keyframes scene-layer-back-drift {
+	0%,
+	100% {
+		transform: translate(0, 0);
+	}
+	50% {
+		transform: translate(-0.5%, -0.8%);
+	}
+}
+
+@keyframes scene-layer-mid-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(0.5%);
+	}
+}
+
+@keyframes scene-layer-front-breathe {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(0.4%) scale(1.008);
+	}
+}
+
+@keyframes scene-layer-overlay-shimmer {
+	0%,
+	100% {
+		opacity: var(--scene-layer-accent-opacity);
+	}
+	50% {
+		opacity: calc(var(--scene-layer-accent-opacity) - 0.14);
+	}
+}
+
+@keyframes scene-layer-frame-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.3%);
+	}
+}
+
+@keyframes scene-two-bg-plate-drift {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	50% {
+		transform: translate3d(-0.4%, -0.25%, 0) scale(1.01);
+	}
+}
+
+@keyframes scene-two-floral-sway {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-0.25%) rotate(0.4deg);
+	}
+}
+
+@keyframes scene-two-headline-float {
+	0%,
+	100% {
+		transform: translateY(0);
+		filter: drop-shadow(0 0.6rem 1rem rgba(6, 13, 10, 0.4));
+	}
+	50% {
+		transform: translateY(-0.35%);
+		filter: drop-shadow(0 0.75rem 1.1rem rgba(6, 13, 10, 0.5));
+	}
+}
+
+@keyframes scene-two-window-shimmer {
+	0%,
+	100% {
+		opacity: 0.88;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 0.98;
+		transform: translateY(-0.35%);
+	}
+}
+
+@keyframes scene-two-character-float {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-0.55%) rotate(-0.25deg);
+	}
+}
+
+@keyframes scene-two-totoro-breathe {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(0.18%) scale(1.008);
+	}
+}
+
+@keyframes scene-two-spirits-flicker {
+	0%,
+	100% {
+		opacity: 0.72;
+	}
+	50% {
+		opacity: 0.92;
+	}
+}
+
+@keyframes scene-two-detail-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.4%);
+	}
+}
+
+@keyframes scene-four-parchment-drift {
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0);
+	}
+	50% {
+		transform: translate3d(-0.14%, -0.18%, 0);
+	}
+}
+
+@keyframes scene-four-upper-forest-shimmer {
+	0%,
+	100% {
+		opacity: 0.92;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 0.98;
+		transform: translateY(-0.24%);
+	}
+}
+
+@keyframes scene-four-lower-forest-float {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(0.26%) scale(1.004);
+	}
+}
+
+@keyframes scene-four-quote-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.24%);
+	}
+}
+
+@keyframes scene-four-floral-sway {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-0.12%) rotate(0.32deg);
+	}
+}
+
+@keyframes scene-four-plaque-float {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-0.28%) scale(1.006);
+	}
+}
+
+@keyframes scene-four-title-pulse {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-0.22%) scale(1.008);
+	}
+}
+
+@keyframes scene-four-banner-breathe {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-0.16%) scale(1.005);
+	}
+}
+
+@keyframes scene-four-playful-buoy {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-0.56%) rotate(-0.22deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-scene-layer-back,
+	.animate-scene-layer-mid,
+	.animate-scene-layer-front,
+	.animate-scene-layer-overlay,
+	.animate-scene-layer-frame,
+	.animate-scene-two-bg-plate,
+	.animate-scene-two-floral,
+	.animate-scene-two-headline,
+	.animate-scene-two-window,
+	.animate-scene-two-girl,
+	.animate-scene-two-totoro,
+	.animate-scene-two-spirits,
+	.animate-scene-two-detail,
+	.animate-scene-four-parchment,
+	.animate-scene-four-upper-forest,
+	.animate-scene-four-lower-forest,
+	.animate-scene-four-quote,
+	.animate-scene-four-floral,
+	.animate-scene-four-plaque,
+	.animate-scene-four-title,
+	.animate-scene-four-banner,
+	.animate-scene-four-playful {
+		animation: none;
+	}
+}
+
+.animate-scene-layer-back {
+	animation: scene-layer-back-drift 20s ease-in-out infinite alternate;
+}
+
+.animate-scene-layer-mid {
+	animation: scene-layer-mid-float 14s ease-in-out infinite alternate;
+}
+
+.animate-scene-layer-front {
+	animation: scene-layer-front-breathe 8s ease-in-out infinite alternate;
+	transform-origin: 50% 90%;
+}
+
+.animate-scene-layer-overlay {
+	animation: scene-layer-overlay-shimmer 10s ease-in-out infinite alternate;
+}
+
+.animate-scene-layer-frame {
+	animation: scene-layer-frame-float 12s ease-in-out infinite alternate;
+}
+
+.animate-scene-two-bg-plate {
+	animation: scene-two-bg-plate-drift 28s ease-in-out infinite alternate;
+}
+
+.animate-scene-two-floral {
+	animation: scene-two-floral-sway 17s ease-in-out infinite alternate;
+}
+
+.animate-scene-two-headline {
+	animation: scene-two-headline-float 11s ease-in-out infinite alternate;
+}
+
+.animate-scene-two-window {
+	animation: scene-two-window-shimmer 12.5s ease-in-out infinite alternate;
+}
+
+.animate-scene-two-totoro {
+	animation: scene-two-totoro-breathe 7.4s ease-in-out infinite alternate;
+}
+
+.animate-scene-two-girl {
+	animation: scene-two-character-float 9.5s ease-in-out infinite alternate;
+}
+
+.animate-scene-two-spirits {
+	animation: scene-two-spirits-flicker 5.6s ease-in-out infinite alternate;
+}
+
+.animate-scene-two-detail {
+	animation: scene-two-detail-float 10.8s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-parchment {
+	animation: scene-four-parchment-drift 32s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-upper-forest {
+	animation: scene-four-upper-forest-shimmer 18s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-lower-forest {
+	animation: scene-four-lower-forest-float 14s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-quote {
+	animation: scene-four-quote-float 11s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-floral {
+	animation: scene-four-floral-sway 16s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-plaque {
+	animation: scene-four-plaque-float 9.6s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-title {
+	animation: scene-four-title-pulse 8.8s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-banner {
+	animation: scene-four-banner-breathe 12.5s ease-in-out infinite alternate;
+}
+
+.animate-scene-four-playful {
+	animation: scene-four-playful-buoy 7.4s ease-in-out infinite alternate;
+}
+
+.scene-two-detail--one {
+	animation-delay: 0s;
+}
+
+.scene-two-detail--two {
+	animation-delay: 0.8s;
+}
+
+.scene-two-detail--three {
+	animation-delay: 1.2s;
+}
+
+.scene-two-detail--four {
+	animation-delay: 1.6s;
+}

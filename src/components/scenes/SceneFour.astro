@@ -1,0 +1,43 @@
+---
+import '../../styles/scene-multi.css'
+import SceneAtmosphere from './SceneAtmosphere.astro'
+import SceneCanvas from './SceneCanvas.astro'
+import SceneFrame from './SceneFrame.astro'
+---
+
+<section aria-label="Invitation page 4" class="ds-scene-shell scene-shell scene-shell--multi scene-shell--scene-four">
+  <SceneFrame>
+    <SceneCanvas as="figure" class="scene-stage scene-stage--multi" aspectWidth={783} aspectHeight={1280}>
+      <SceneAtmosphere class="scene-atmosphere" />
+      <div class="scene-layer-stack scene-four-stack" aria-hidden="true">
+        <div class="scene-layer-group scene-four-layer scene-four-layer--parchment animate-scene-four-parchment" data-layer="scene-four-1" data-depth="1">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/1.png" alt="Parchment frame base background" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-four-layer scene-four-layer--upper-forest animate-scene-four-upper-forest" data-layer="scene-four-2" data-depth="2">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/2.png" alt="Upper forest panel with kodamas and glow" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-four-layer scene-four-layer--lower-forest animate-scene-four-lower-forest" data-layer="scene-four-3" data-depth="3">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/3.png" alt="Lower forest foreground with dandelions and glow" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-four-layer scene-four-layer--quote animate-scene-four-quote" data-layer="scene-four-4" data-depth="4">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/4.png" alt="Quote text block" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-four-layer scene-four-layer--floral animate-scene-four-floral" data-layer="scene-four-5" data-depth="5">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/5.png" alt="Floral bracket ornaments" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-four-layer scene-four-layer--plaque animate-scene-four-plaque" data-layer="scene-four-6" data-depth="6">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/6.png" alt="Green plaque label" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-four-layer scene-four-layer--title animate-scene-four-title" data-layer="scene-four-7" data-depth="7">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/7.png" alt="Title text: Sugerencia de regalo" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-four-layer scene-four-layer--banner animate-scene-four-banner" data-layer="scene-four-8" data-depth="8">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/8.png" alt="Totoro close-up banner across lower area" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-four-layer scene-four-layer--playful animate-scene-four-playful" data-layer="scene-four-9" data-depth="9">
+          <img class="scene-layer-asset" src="/assets/layers/image-4/9.png" alt="Playful Totoro with dandelions and seed accents" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </SceneCanvas>
+  </SceneFrame>
+</section>

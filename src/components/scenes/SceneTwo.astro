@@ -1,0 +1,49 @@
+---
+import '../../styles/scene-multi.css'
+import SceneAtmosphere from './SceneAtmosphere.astro'
+import SceneCanvas from './SceneCanvas.astro'
+import SceneFrame from './SceneFrame.astro'
+---
+
+<section aria-label="Invitation page 2" class="ds-scene-shell scene-shell scene-shell--multi scene-shell--scene-two">
+  <SceneFrame>
+    <SceneCanvas as="figure" class="scene-stage scene-stage--multi" aspectWidth={783} aspectHeight={1280}>
+      <SceneAtmosphere class="scene-atmosphere" />
+      <div class="scene-layer-stack scene-two-stack" aria-hidden="true">
+        <div class="scene-layer-group scene-two-layer scene-two-layer--bg-plate animate-scene-two-bg-plate" data-layer="scene-two-1" data-depth="1">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/1.png" alt="Green background plate with forest opening" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--floral-frame animate-scene-two-floral" data-layer="scene-two-2" data-depth="2">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/2.png" alt="Floral corner frame decoration" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--headline animate-scene-two-headline" data-layer="scene-two-3" data-depth="3">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/3.png" alt="Headline: Con mucho carino quiero invitarte a mi cumple" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--magic-window animate-scene-two-window" data-layer="scene-two-4" data-depth="4">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/4.png" alt="Glowing forest window with soot sprites" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--totoro animate-scene-two-totoro" data-layer="scene-two-5" data-depth="5">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/5.png" alt="Totoro close-up" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--girl animate-scene-two-girl" data-layer="scene-two-6" data-depth="6">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/6.png" alt="Girl character with soot sprites" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--spirits animate-scene-two-spirits" data-layer="scene-two-7" data-depth="7">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/7.png" alt="Floating soot sprite accents" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--date-icon animate-scene-two-detail scene-two-detail--one" data-layer="scene-two-8" data-depth="8">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/8.png" alt="Calendar icon" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--date-text animate-scene-two-detail scene-two-detail--two" data-layer="scene-two-9" data-depth="9">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/9.png" alt="Date: Sabado 6 de junio" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--time-icon animate-scene-two-detail scene-two-detail--three" data-layer="scene-two-10" data-depth="10">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/10.png" alt="Clock icon" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-two-layer scene-two-layer--time-text animate-scene-two-detail scene-two-detail--four" data-layer="scene-two-11" data-depth="11">
+          <img class="scene-layer-asset" src="/assets/layers/image-2/11.png" alt="Time: Hora 2:00 PM" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </SceneCanvas>
+  </SceneFrame>
+</section>

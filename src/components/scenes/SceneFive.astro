@@ -1,0 +1,16 @@
+---
+import '../../styles/scene-multi.css'
+import SceneAtmosphere from './SceneAtmosphere.astro'
+import SceneCanvas from './SceneCanvas.astro'
+import SceneFrame from './SceneFrame.astro'
+import SceneLayerStack from './SceneLayerStack.astro'
+---
+
+<section aria-label="Invitation page 5" class="ds-scene-shell scene-shell scene-shell--multi scene-shell--scene-five">
+  <SceneFrame>
+    <SceneCanvas as="figure" class="scene-stage scene-stage--multi" aspectWidth={783} aspectHeight={1280}>
+      <SceneAtmosphere class="scene-atmosphere" />
+      <SceneLayerStack imageNumber={5} layerCount={28} sceneKey="scene-five" />
+    </SceneCanvas>
+  </SceneFrame>
+</section>

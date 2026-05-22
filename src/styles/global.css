@@ -65,6 +65,24 @@ body {
 	min-height: 100dvh;
 }
 
+.ds-page-main--slider {
+	height: 100vh;
+	height: 100dvh;
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+	scroll-snap-type: y mandatory;
+	scroll-behavior: smooth;
+}
+
+.ds-page-main--slider .ds-scene-shell {
+	height: 100vh;
+	height: 100dvh;
+	min-height: 100vh;
+	min-height: 100dvh;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+}
+
 .ds-scene-shell {
 	width: 100%;
 	min-height: 100vh;
