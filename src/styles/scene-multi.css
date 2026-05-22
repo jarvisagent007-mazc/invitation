@@ -343,6 +343,59 @@
 	--scene-layer-accent-opacity: 0.92;
 }
 
+.scene-six-layer--parchment {
+	z-index: 1;
+	filter: saturate(0.97) contrast(1.02) brightness(0.98);
+}
+
+.scene-six-layer--filigree {
+	z-index: 2;
+	opacity: 0.94;
+	mix-blend-mode: screen;
+}
+
+.scene-six-layer--headline {
+	z-index: 3;
+	filter: drop-shadow(0 0.34rem 0.62rem rgba(8, 13, 10, 0.3));
+	transform-origin: 50% 24%;
+}
+
+.scene-six-layer--plaque {
+	z-index: 4;
+	filter: drop-shadow(0 0.65rem 1.08rem rgba(8, 13, 10, 0.34));
+	transform-origin: 50% 54%;
+}
+
+.scene-six-layer--label {
+	z-index: 5;
+	filter: drop-shadow(0 0.42rem 0.72rem rgba(8, 13, 10, 0.26));
+	transform-origin: 50% 54%;
+}
+
+.scene-six-layer--callout {
+	z-index: 6;
+	filter: drop-shadow(0 0.35rem 0.62rem rgba(8, 13, 10, 0.24));
+	transform-origin: 50% 62%;
+}
+
+.scene-six-layer--totoro {
+	z-index: 7;
+	filter: drop-shadow(0 1rem 1.5rem rgba(7, 12, 9, 0.42));
+	transform-origin: 64% 92%;
+}
+
+.scene-six-layer--soot {
+	z-index: 8;
+	filter: drop-shadow(0 0.45rem 0.82rem rgba(7, 12, 9, 0.32));
+	transform-origin: 50% 46%;
+}
+
+.scene-six-layer--floral {
+	z-index: 9;
+	filter: drop-shadow(0 0.5rem 0.88rem rgba(7, 12, 9, 0.3));
+	transform-origin: 24% 88%;
+}
+
 @media (min-width: 768px) {
 	.scene-shell--multi {
 		--scene-layer-accent-opacity: 0.92;
@@ -821,6 +874,70 @@
 	}
 }
 
+@keyframes scene-six-text-soft-float {
+	0%,
+	100% {
+		opacity: 0.92;
+		transform: translateY(0);
+	}
+	50% {
+		opacity: 1;
+		transform: translateY(-0.24%);
+	}
+}
+
+@keyframes scene-six-plaque-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-0.32%);
+	}
+}
+
+@keyframes scene-six-totoro-bob {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-0.38%) scale(1.007);
+	}
+}
+
+@keyframes scene-six-dandelion-glow {
+	0%,
+	100% {
+		filter: drop-shadow(0 1rem 1.5rem rgba(7, 12, 9, 0.42));
+	}
+	50% {
+		filter: drop-shadow(0 1rem 1.5rem rgba(7, 12, 9, 0.42)) drop-shadow(0 0 0.55rem rgba(255, 239, 182, 0.44));
+	}
+}
+
+@keyframes scene-six-soot-drift {
+	0%,
+	100% {
+		transform: translate(0, 0);
+		opacity: 0.94;
+	}
+	50% {
+		transform: translate(0.35%, -0.5%);
+		opacity: 1;
+	}
+}
+
+@keyframes scene-six-floral-sway {
+	0%,
+	100% {
+		transform: rotate(0deg) translateY(0);
+	}
+	50% {
+		transform: rotate(-0.5deg) translateY(-0.18%);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.animate-scene-layer-back,
 	.animate-scene-layer-mid,
@@ -866,7 +983,16 @@
 	.animate-scene-five-icon,
 	.animate-scene-five-label,
 	.animate-scene-five-content-frame,
-	.animate-scene-five-totoro {
+	.animate-scene-five-totoro,
+	.animate-scene-six-parchment,
+	.animate-scene-six-filigree,
+	.animate-scene-six-headline,
+	.animate-scene-six-plaque,
+	.animate-scene-six-label,
+	.animate-scene-six-callout,
+	.animate-scene-six-totoro,
+	.animate-scene-six-soot,
+	.animate-scene-six-floral {
 		animation: none;
 	}
 }
@@ -1054,6 +1180,46 @@
 
 .animate-scene-five-totoro {
 	animation: scene-five-totoro-breathe 8.2s ease-in-out infinite alternate;
+}
+
+.animate-scene-six-parchment {
+	animation: scene-five-base-rest 40s ease-in-out infinite alternate;
+}
+
+.animate-scene-six-filigree {
+	animation: scene-layer-overlay-shimmer 16s ease-in-out infinite alternate;
+}
+
+.animate-scene-six-headline {
+	animation: scene-six-text-soft-float 10.4s ease-in-out infinite alternate;
+}
+
+.animate-scene-six-plaque {
+	animation: scene-six-plaque-float 12s ease-in-out infinite alternate;
+}
+
+.animate-scene-six-label {
+	animation: scene-six-text-soft-float 9.8s ease-in-out infinite alternate;
+	animation-delay: 0.28s;
+}
+
+.animate-scene-six-callout {
+	animation: scene-six-text-soft-float 11.2s ease-in-out infinite alternate;
+	animation-delay: 0.56s;
+}
+
+.animate-scene-six-totoro {
+	animation:
+		scene-six-totoro-bob 8.4s ease-in-out infinite alternate,
+		scene-six-dandelion-glow 5.8s ease-in-out infinite alternate;
+}
+
+.animate-scene-six-soot {
+	animation: scene-six-soot-drift 7s ease-in-out infinite alternate;
+}
+
+.animate-scene-six-floral {
+	animation: scene-six-floral-sway 18s ease-in-out infinite alternate;
 }
 
 .scene-two-detail--one {

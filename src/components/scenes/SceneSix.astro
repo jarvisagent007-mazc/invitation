@@ -3,14 +3,41 @@ import '../../styles/scene-multi.css'
 import SceneAtmosphere from './SceneAtmosphere.astro'
 import SceneCanvas from './SceneCanvas.astro'
 import SceneFrame from './SceneFrame.astro'
-import SceneLayerStack from './SceneLayerStack.astro'
 ---
 
 <section aria-label="Invitation page 6" class="ds-scene-shell scene-shell scene-shell--multi scene-shell--scene-six">
   <SceneFrame>
     <SceneCanvas as="figure" class="scene-stage scene-stage--multi" aspectWidth={783} aspectHeight={1280}>
       <SceneAtmosphere class="scene-atmosphere" />
-      <SceneLayerStack imageNumber={6} layerCount={9} sceneKey="scene-six" />
+      <div class="scene-layer-stack scene-six-stack" aria-hidden="true">
+        <div class="scene-layer-group scene-six-layer scene-six-layer--parchment animate-scene-six-parchment" data-layer="scene-six-1" data-depth="1">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/1.png" alt="Parchment invitation card with dark green border frame" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-six-layer scene-six-layer--filigree animate-scene-six-filigree" data-layer="scene-six-2" data-depth="2">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/2.png" alt="Gold filigree border accents" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-six-layer scene-six-layer--headline animate-scene-six-headline" data-layer="scene-six-3" data-depth="3">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/3.png" alt="Headline text: Por favor confirma tu asistencia" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-six-layer scene-six-layer--plaque animate-scene-six-plaque" data-layer="scene-six-4" data-depth="4">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/4.png" alt="Green plaque with acorn cap details" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-six-layer scene-six-layer--label animate-scene-six-label" data-layer="scene-six-5" data-depth="5">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/5.png" alt="Label text: Con mama" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-six-layer scene-six-layer--callout animate-scene-six-callout" data-layer="scene-six-6" data-depth="6">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/6.png" alt="Callout text: Te esperamos" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-six-layer scene-six-layer--totoro animate-scene-six-totoro" data-layer="scene-six-7" data-depth="7">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/7.png" alt="Totoro holding a glowing dandelion" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-six-layer scene-six-layer--soot animate-scene-six-soot" data-layer="scene-six-8" data-depth="8">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/8.png" alt="Small soot sprite icon accents" loading="lazy" decoding="async" />
+        </div>
+        <div class="scene-layer-group scene-six-layer scene-six-layer--floral animate-scene-six-floral" data-layer="scene-six-9" data-depth="9">
+          <img class="scene-layer-asset" src="/assets/layers/image-6/9.png" alt="Bottom-left floral ornament cluster" loading="lazy" decoding="async" />
+        </div>
+      </div>
     </SceneCanvas>
   </SceneFrame>
 </section>
