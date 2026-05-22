@@ -325,15 +325,30 @@
 	transform-origin: 50% 56%;
 }
 
+.scene-five-layer--suggestion,
+.scene-five-layer--content-note,
+.scene-five-layer--label-text {
+	z-index: 7;
+	filter: drop-shadow(0 0.18rem 0.32rem rgba(6, 11, 9, 0.12));
+	transform-origin: 50% 52%;
+}
+
 .scene-five-layer--label,
 .scene-five-layer--icon {
-	z-index: 7;
+	z-index: 8;
 	filter: drop-shadow(0 0.4rem 0.72rem rgba(6, 11, 9, 0.28));
 }
 
 .scene-five-layer--totoro {
-	z-index: 8;
+	z-index: 9;
 	filter: drop-shadow(0 0.95rem 1.5rem rgba(6, 10, 8, 0.42));
+	transform-origin: 70% 94%;
+}
+
+.scene-five-layer--totoro-glow {
+	z-index: 10;
+	mix-blend-mode: screen;
+	opacity: 0.92;
 	transform-origin: 70% 94%;
 }
 
@@ -981,9 +996,11 @@
 	.animate-scene-five-heading,
 	.animate-scene-five-name,
 	.animate-scene-five-icon,
+	.animate-scene-five-suggestion,
 	.animate-scene-five-label,
 	.animate-scene-five-content-frame,
 	.animate-scene-five-totoro,
+	.animate-scene-five-totoro-glow,
 	.animate-scene-six-parchment,
 	.animate-scene-six-filigree,
 	.animate-scene-six-headline,
@@ -1182,6 +1199,16 @@
 	animation: scene-five-totoro-breathe 8.2s ease-in-out infinite alternate;
 }
 
+.animate-scene-five-suggestion {
+	animation: scene-five-label-float 10.8s ease-in-out infinite alternate;
+}
+
+.animate-scene-five-totoro-glow {
+	animation:
+		scene-five-totoro-breathe 8.2s ease-in-out infinite alternate,
+		scene-layer-overlay-shimmer 6.8s ease-in-out infinite alternate;
+}
+
 .animate-scene-six-parchment {
 	animation: scene-five-base-rest 40s ease-in-out infinite alternate;
 }
@@ -1272,4 +1299,40 @@
 
 .scene-five-icon--soot {
 	animation-delay: 1.48s;
+}
+
+.scene-five-suggestion--one {
+	animation-delay: 0s;
+}
+
+.scene-five-suggestion--two {
+	animation-delay: 0.15s;
+}
+
+.scene-five-suggestion--three {
+	animation-delay: 0.3s;
+}
+
+.scene-five-suggestion--four {
+	animation-delay: 0.45s;
+}
+
+.scene-five-suggestion--five {
+	animation-delay: 0.6s;
+}
+
+.scene-five-suggestion--six {
+	animation-delay: 0.75s;
+}
+
+.scene-five-suggestion--seven {
+	animation-delay: 0.9s;
+}
+
+.scene-five-suggestion--eight {
+	animation-delay: 1.05s;
+}
+
+.scene-five-suggestion--nine {
+	animation-delay: 1.2s;
 }
